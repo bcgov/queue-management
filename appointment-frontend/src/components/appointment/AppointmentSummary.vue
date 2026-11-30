@@ -170,7 +170,6 @@ import StepperMixin from '@/mixins/StepperMixin.vue'
 import TermsOfServicePopup from './TermsOfServicePopup.vue'
 import { getModule } from 'vuex-module-decorators'
 
-
 @Component({
   computed: {
     ...mapState('office', [
