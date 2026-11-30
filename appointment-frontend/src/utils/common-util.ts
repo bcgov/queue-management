@@ -244,14 +244,24 @@ export function debounce (func, wait, immediate) {
   }
 }
 
-const OFFICE_MAP_FALLBACK = './999.png'
+const officeMaps = import.meta.glob<string>(
+  '../assets/img/officemaps/*.png',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  }
+)
+
+const OFFICE_MAP_FALLBACK = '../assets/img/officemaps/999.png'
 
 /** Office static map, or the Service BC logo when that office has no image. */
 export function officeMapSrc (officeNumber?: number | null): string {
-  const maps = require.context('../assets/img/officemaps', false, /\.png$/)
-  const file = officeNumber ? `./${officeNumber}.png` : OFFICE_MAP_FALLBACK
-  const key = maps.keys().includes(file) ? file : OFFICE_MAP_FALLBACK
-  return maps(key)
+  const file = officeNumber
+    ? `../assets/img/officemaps/${officeNumber}.png`
+    : OFFICE_MAP_FALLBACK
+
+  return officeMaps[file] || officeMaps[OFFICE_MAP_FALLBACK]
 }
 
 // https://stackoverflow.com/a/50069453
