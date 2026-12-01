@@ -121,7 +121,7 @@
     "eventsource-polyfill": "0.9.6",
     "express": "^4.21.1",
     "file-loader": "6.2.0",
-    "http-proxy-middleware": "1.1.0",
+    "http-proxy-middleware": "4.2.2",
     "jest": "^27.1.0",
     "jest-cli": "^29.3.1",
     "node-sass": "^7.0.3",
