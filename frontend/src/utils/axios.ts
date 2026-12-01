@@ -16,7 +16,8 @@ export function Axios (context) {
     const bearer = typeof context === 'object' ? context.state.bearer : context
 
     return instance.interceptors.request.use((config) => {
-        config.headers.common.Authorization = `Bearer ${bearer}`
+        // axios 1.x: headers are flat (no headers.common)
+        config.headers.Authorization = `Bearer ${bearer}`
         return config
     })
 }
