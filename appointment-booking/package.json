@@ -11,7 +11,7 @@
     "format": "prettier --write app",
     "format:check": "prettier --check app",
     "type-check": "react-router typegen && tsc",
-    "license-check": "license-checker-rseidelsohn --production --onlyAllow \"MIT;Apache-2.0;ISC;BSD-2-Clause;BSD-3-Clause;0BSD;Unlicense\" --excludePackages \"appointment-booking@0.0.0;@bcgov/bc-sans@2.1.0\"",
+    "license-check": "license-checker --production --onlyAllow \"MIT;Apache-2.0;ISC;BSD-2-Clause;BSD-3-Clause;0BSD;Unlicense\" --excludePackages \"appointment-booking@0.0.0;@bcgov/bc-sans@2.1.0\"",
     "ci:check": "npm run lint && npm run type-check && npm run build && npm run license-check"
   },
   "dependencies": {
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lizenz/checker": "^0.0.2",
     "@react-router/dev": "8.3.0",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
@@ -46,10 +47,14 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
-    "license-checker-rseidelsohn": "^5.0.1",
     "prettier": "^3.8.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12"
+  },
+  "overrides": {
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "@npmcli/package-json": "8.0.0"
   }
 }
