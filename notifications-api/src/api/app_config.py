@@ -96,6 +96,10 @@ class _Config:  # pylint: disable=too-few-public-methods
     WSGI_HOST = os.getenv("WSGI_HOST", "0.0.0.0")
     WSGI_PORT = int(os.getenv("WSGI_PORT", "5002"))
     WSGI_USE_RELOADER = os.getenv("WSGI_USE_RELOADER", "false").lower() in {"1", "true", "yes", "on"}
+    NOTIFY_API_BASE_URL = os.getenv("NOTIFY_API_BASE_URL", "")
+    NOTIFY_API_KEY = os.getenv("NOTIFY_API_KEY", "")
+    NOTIFY_EMAIL_TEMPLATE_ID = os.getenv("NOTIFY_EMAIL_TEMPLATE_ID", "")
+    NOTIFY_SMS_TEMPLATE_ID = os.getenv("NOTIFY_SMS_TEMPLATE_ID", "")
 
 
 class DevConfig(_Config):  # pylint: disable=too-few-public-methods

@@ -30,13 +30,16 @@ def get_sms_service():
     from .custom_notify import CustomNotify
     from .gc_notify import GCNotify
     from .log_notify import SmsLogNotify
+    from .notify import Notify
 
     provider = get_sms_provider()
     current_app.config["SMS_PROVIDER"] = provider
     current_app.config["SMS_USE_GC_NOTIFY"] = provider == "GC_NOTIFY"
 
     instance: SmsBaseService
-    if provider == "GC_NOTIFY":
+    if provider == "NOTIFY":
+        instance = Notify()
+    elif provider == "GC_NOTIFY":
         instance = GCNotify()
     elif provider == "LOG":
         instance = SmsLogNotify()
