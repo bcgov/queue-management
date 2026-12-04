@@ -298,7 +298,11 @@ export const addExamModule = {
               },
               transformRequest: (data, headers) => {
                 // delete Authorization header for file upload requests (credentials are via a presigned link)
-                delete headers.common.Authorization
+                // axios 1.x uses flat headers; keep common delete for older nested shape if present
+                delete headers.Authorization
+                if (headers.common) {
+                  delete headers.common.Authorization
+                }
                 return data
               }
             }
