@@ -38,5 +38,6 @@ EXPOSE 8080
 ENV NUM_WORKERS=3
 ENV TIMEOUT=120
 
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:8080 --timeout \"$TIMEOUT\" --workers \"$NUM_WORKERS\" --no-control-socket wsgi:application"]
 #CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--timeout", "$TIMEOUT", "--workers", "$NUM_WORKERS", "wsgi:app"]
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--timeout", "$TIMEOUT", "--workers", "$NUM_WORKERS", "--no-control-socket", "wsgi:application"]
+
