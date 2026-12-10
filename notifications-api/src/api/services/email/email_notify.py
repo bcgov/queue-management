@@ -36,12 +36,10 @@ class EmailNotify(EmailBaseService):
                         },
                     },
                 )
-            except Exception as exc:
-                # Do not log recipient addresses or message contents.
-                LOGGER.error(
-                    "Notify email failed for recipient %s of %s (%s); "
+            except Exception:
+                LOGGER.exception(
+                    "Notify email failed for recipient %s of %s; "
                     "continuing with remaining recipients",
                     index,
                     len(recipients),
-                    type(exc).__name__,
                 )

@@ -35,14 +35,12 @@ class Notify(SmsBaseService):
                         },
                     },
                 )
-            except Exception as exc:
-                # Do not log phone numbers or message contents.
-                LOGGER.error(
-                    "Notify SMS failed for recipient %s of %s (%s); "
+            except Exception:
+                LOGGER.exception(
+                    "Notify SMS failed for recipient %s of %s; "
                     "continuing with remaining recipients",
                     index,
                     len(sms_requests),
-                    type(exc).__name__,
                 )
 
     @staticmethod
