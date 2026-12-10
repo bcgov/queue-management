@@ -23,10 +23,13 @@ def get_email_service():
     from .email_ches_notify import EmailChesNotify
     from .email_gc_notify import EmailGCNotify
     from .email_log_notify import EmailLogNotify
+    from .email_notify import EmailNotify
 
-    provider = current_app.config.get("EMAIL_PROVIDER", "GC_NOTIFY").upper()
+    provider = current_app.config.get("EMAIL_PROVIDER", "GC_NOTIFY").strip().upper()
     instance: EmailBaseService
-    if provider == "CHES":
+    if provider == "NOTIFY":
+        instance = EmailNotify()
+    elif provider == "CHES":
         instance = EmailChesNotify()
     elif provider == "LOG":
         instance = EmailLogNotify()
