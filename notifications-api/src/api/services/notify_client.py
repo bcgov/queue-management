@@ -1,6 +1,7 @@
 """Common Notify GC-compatible HTTP client."""
 
 import logging
+from uuid import uuid4
 
 import requests
 from flask import current_app
@@ -18,6 +19,11 @@ def send_notification(channel, payload):
 
     if not payload.get("template_id"):
         raise RuntimeError("Notify template ID is required")
+
+    # Notify can deduplicate independent reminders with identical content.
+    # Keep an existing reference when resubmitting a prepared notification.
+    if not payload.get("reference"):
+        payload = {**payload, "reference": f"theq-{uuid4()}"}
 
     url = "{}/gcnotify/v2/notifications/{}".format(base_url, channel)
 
